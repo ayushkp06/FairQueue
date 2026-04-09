@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairQueue - Algorithm-Powered Priority</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container">
+            <h1>FairQueue</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="grid">
+            <!-- Left Column: Register -->
+            <div class="left-col">
+                <section class="card" id="register-section">
+                    <h2>Register Patient</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="name">Patient Name</label>
+                            <input type="text" id="name" required placeholder="Ex. Martha Peterson">
+                        </div>
+                        <div class="form-group">
+                            <label>Medical Urgency</label>
+                            <div class="urgency-selector">
+                                <button type="button" class="urgency-btn" data-val="1">1</button>
+                                <button type="button" class="urgency-btn" data-val="2">2</button>
+                                <button type="button" class="urgency-btn" data-val="3">3</button>
+                                <button type="button" class="urgency-btn" data-val="4">4</button>
+                                <button type="button" class="urgency-btn" data-val="5">5</button>
+                                <button type="button" class="urgency-btn" data-val="6">6</button>
+                                <button type="button" class="urgency-btn" data-val="7">7</button>
+                                <button type="button" class="urgency-btn" data-val="8">8</button>
+                                <button type="button" class="urgency-btn" data-val="9">9</button>
+                                <button type="button" class="urgency-btn" data-val="10">10</button>
+                            </div>
+                            <input type="hidden" id="urgency" value="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category Segment</label>
+                            <select id="category" required>
+                                <option value="normal">Normal</option>
+                                <option value="child">Child / Pediatrics</option>
+                                <option value="pregnant">Pregnant</option>
+                                <option value="elderly">Elderly</option>
+                                <option value="disabled">Disabled</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary-btn">Join the Line</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Right Column: Queue & Logs -->
+            <div class="right-col">
+                <section class="card" id="queue-section" style="margin-bottom: 2rem;">
+                    <div class="section-header">
+                        <h2>Live Priority Queue</h2>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button id="refresh-queue-btn" class="btn icon-btn" title="Refresh Algorithm">🔄</button>
+                            <button id="call-next-btn" class="btn dark-btn">Call Next Patient</button>
+                        </div>
+                    </div>
+
+                    <div id="queue-list-container" class="queue-list">
+                        <!-- Queue cards injected here -->
+                    </div>
+                </section>
+
+                <section class="card" id="log-section">
+                    <h2>Served Patients</h2>
+                    <div id="log-list-container" class="queue-list">
+                        <!-- Log cards injected here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <div id="toast-container"></div>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

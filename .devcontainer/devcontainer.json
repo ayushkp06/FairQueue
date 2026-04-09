@@ -1,0 +1,16 @@
+{
+	"name": "FairQueue Build Environment",
+	"image": "mcr.microsoft.com/devcontainers/cpp:ubuntu",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-vscode.cpptools",
+				"ms-vscode.cpptools-extension-pack",
+				"ms-vscode.cmake-tools",
+				"ritwickdey.LiveServer"
+			]
+		}
+	},
+	"forwardPorts": [8080, 8000],
+	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y cmake g++"
+}

@@ -1,0 +1,8 @@
+build/
+.vscode/
+.gemini/
+*.exe
+*.o
+*.a
+*.pdb
+*.suo
